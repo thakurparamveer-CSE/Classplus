@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Class+ - Classroom Learning And Student Support System</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eef5ff,
+                    #ffffff
+                );
+
+            color: #172b4d;
+        }
+
+        /* NAVBAR */
+
+        nav {
+            height: 75px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 8%;
+
+            background: white;
+
+            box-shadow:
+                0 3px 15px
+                rgba(0, 0, 0, 0.08);
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: bold;
+            color: #1769ff;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .student-login {
+            color: #1769ff;
+            border: 1px solid #1769ff;
+        }
+
+        .teacher-login {
+            color: white;
+            background: #1769ff;
+        }
+
+        /* HERO */
+
+        .hero {
+            text-align: center;
+            padding: 80px 20px 50px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 span {
+            color: #1769ff;
+        }
+
+        .hero p {
+            max-width: 700px;
+            margin: auto;
+
+            font-size: 18px;
+            line-height: 1.6;
+
+            color: #667085;
+        }
+
+        /* CARDS */
+
+        .cards {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+
+            padding: 30px 20px 80px;
+
+            flex-wrap: wrap;
+        }
+
+        .card {
+            width: 380px;
+
+            background: white;
+
+            padding: 35px;
+
+            border-radius: 18px;
+
+            box-shadow:
+                0 10px 30px
+                rgba(0, 80, 180, 0.10);
+
+            text-align: center;
+        }
+
+        .card-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .card h2 {
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #667085;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn {
+            display: block;
+
+            padding: 13px;
+
+            border-radius: 9px;
+
+            text-decoration: none;
+
+            font-weight: bold;
+        }
+
+        .primary {
+            background: #1769ff;
+            color: white;
+        }
+
+        .secondary {
+            border: 1px solid #1769ff;
+            color: #1769ff;
+        }
+
+        .primary:hover {
+            background: #0d55d9;
+        }
+
+        .secondary:hover {
+            background: #eef5ff;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+
+            padding: 25px;
+
+            background: #172b4d;
+
+            color: white;
+        }
+
+        footer span {
+            color: #7fb0ff;
+        }
+
+        @media (max-width: 700px) {
+
+            nav {
+                padding: 0 20px;
+            }
+
+            .nav-links {
+                gap: 5px;
+            }
+
+            .nav-links a {
+                padding: 8px;
+                font-size: 13px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .card {
+                width: 100%;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+<!-- NAVBAR -->
+
+<nav>
+
+    <div class="logo">
+        Class+
+    </div>
+
+    <div class="nav-links">
+
+        <a
+            href="{% url 'student_login' %}"
+            class="student-login">
+
+            Student Login
+
+        </a>
+
+        <a
+            href="{% url 'teacher_login' %}"
+            class="teacher-login">
+
+            Teacher Login
+
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <h1>
+        Welcome to <span>Class+</span>
+    </h1>
+
+    <p>
+        Classroom Learning And Student Support System
+        designed to make attendance, quizzes and
+        student engagement simple and effective.
+    </p>
+
+</section>
+
+
+<!-- CARDS -->
+
+<section class="cards">
+
+
+    <!-- STUDENT CARD -->
+
+    <div class="card">
+
+        <div class="card-icon">
+            🎓
+        </div>
+
+        <h2>
+            Student
+        </h2>
+
+        <p>
+            Access your classroom, view attendance,
+            participate in quizzes and track your
+            learning activity.
+        </p>
+
+        <div class="buttons">
+
+            <a
+                href="{% url 'student_login' %}"
+                class="btn primary">
+
+                Student Login
+
+            </a>
+
+            <a
+                href="{% url 'student_register' %}"
+                class="btn secondary">
+
+                Student Registration
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- TEACHER CARD -->
+
+    <div class="card">
+
+        <div class="card-icon">
+            👨‍🏫
+        </div>
+
+        <h2>
+            Teacher
+        </h2>
+
+        <p>
+            Manage quizzes, add questions and
+            support student learning through
+            the Class+ classroom system.
+        </p>
+
+        <div class="buttons">
+
+            <a
+                href="{% url 'teacher_login' %}"
+                class="btn primary">
+
+                Teacher Login
+
+            </a>
+
+            <a
+                href="{% url 'teacher_register' %}"
+                class="btn secondary">
+
+                Teacher Registration
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    © 2026 <span>Class+</span> |
+    Classroom Learning And Student Support System
+
+</footer>
+
+
+</body>
+
+</html>

@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+# Virtual environment
+venv/
+.venv/
+env/
+# Django
+*.log
+local_settings.py
+db.sqlite3
+media/
+staticfiles/
+# Environment secrets
+.env
+.env.*
+!.env.example
+# IDE
+.vscode/
+.idea/
+# OS
+.DS_Store
+Thumbs.db
+core/static/attendance_qr.png

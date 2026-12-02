@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Session Register | Class+</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fc;
+            color: #172b4d;
+        }
+
+        .navbar {
+            min-height: 70px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 7%;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #1769ff;
+        }
+
+        .nav-link {
+            background: #eef3ff;
+            color: #1769ff;
+            padding: 9px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .nav-link:hover {
+            background: #1769ff;
+            color: white;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 35px auto;
+        }
+
+        h1 {
+            margin: 0 0 6px;
+            font-size: 30px;
+        }
+
+        .subtitle {
+            margin: 0 0 25px;
+            color: #64748b;
+        }
+
+        .info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .info-card,
+        .stat-card {
+            background: white;
+            padding: 18px 20px;
+            border-radius: 14px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .info-card span,
+        .stat-card span {
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        .info-card h3 {
+            margin: 6px 0 0;
+            font-size: 18px;
+        }
+
+        .stat-card .number {
+            margin-top: 6px;
+            font-size: 28px;
+            font-weight: bold;
+            color: #1769ff;
+        }
+
+        .stat-card.good .number {
+            color: #16a34a;
+        }
+
+        .stat-card.bad .number {
+            color: #dc2626;
+        }
+
+        .card {
+            background: white;
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+            margin-top: 25px;
+        }
+
+        .card h2 {
+            margin: 0 0 16px;
+            font-size: 19px;
+        }
+
+        .table-scroll {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 13px 12px;
+            border-bottom: 1px solid #eef1f6;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        th {
+            background: #f8fafc;
+            color: #475569;
+        }
+
+        tr.absent-row td {
+            background: #fff7f7;
+        }
+
+        .present {
+            color: #16a34a;
+            font-weight: bold;
+        }
+
+        .absent {
+            color: #dc2626;
+            font-weight: bold;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #64748b;
+        }
+
+        @media (max-width: 700px) {
+            .navbar {
+                padding: 12px 5%;
+            }
+
+            .container {
+                width: 94%;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            Class+
+        </div>
+
+        <a
+            href="{% url 'attendance_register' %}?date={{ session.date|date:'Y-m-d' }}"
+            class="nav-link"
+        >
+            ← Back to Register
+        </a>
+
+    </nav>
+
+
+    <main class="container">
+
+        <h1>Attendance Register</h1>
+
+        <p class="subtitle">
+            {{ session.subject }} — Class {{ session.student_class|default:"-" }},
+            Section {{ session.section|default:"-" }} —
+            {{ session.date|date:"d M Y" }}
+        </p>
+
+
+        <div class="info">
+
+            <div class="info-card">
+                <span>Subject</span>
+                <h3>{{ session.subject }}</h3>
+            </div>
+
+            <div class="info-card">
+                <span>Class</span>
+                <h3>{{ session.student_class|default:"-" }}</h3>
+            </div>
+
+            <div class="info-card">
+                <span>Section</span>
+                <h3>{{ session.section|default:"-" }}</h3>
+            </div>
+
+            <div class="info-card">
+                <span>Date</span>
+                <h3>{{ session.date|date:"d M Y" }}</h3>
+            </div>
+
+        </div>
+
+
+        <div class="info">
+
+            <div class="stat-card">
+                <span>Total Students</span>
+                <div class="number">{{ total_students }}</div>
+            </div>
+
+            <div class="stat-card good">
+                <span>Present Students</span>
+                <div class="number">{{ present_students }}</div>
+            </div>
+
+            <div class="stat-card bad">
+                <span>Absent Students</span>
+                <div class="number">{{ absent_students }}</div>
+            </div>
+
+            <div class="stat-card">
+                <span>Attendance Percentage</span>
+                <div class="number">{{ attendance_percentage|floatformat:"-1" }}%</div>
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <h2>Students</h2>
+
+            {% if rows %}
+
+                <div class="table-scroll">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Roll Number</th>
+                            <th>Student Name</th>
+                            <th>Class</th>
+                            <th>Section</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for row in rows %}
+
+                        <tr{% if not row.present %} class="absent-row"{% endif %}>
+
+                            <td>{{ row.roll }}</td>
+
+                            <td>{{ row.name }}</td>
+
+                            <td>{{ row.student_class|default:"-" }}</td>
+
+                            <td>{{ row.section|default:"-" }}</td>
+
+                            <td>
+                                {% if row.present %}
+                                    <span class="present">Present</span>
+                                {% else %}
+                                    <span class="absent">Absent</span>
+                                {% endif %}
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+                </div>
+
+            {% else %}
+
+                <div class="empty">
+                    No students are registered for this class and section yet.
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

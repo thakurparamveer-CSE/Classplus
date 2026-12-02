@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Attendance - Class+</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f4f7fb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card {
+            width: 90%;
+            max-width: 500px;
+            background: white;
+            padding: 45px 35px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2563eb;
+            margin-bottom: 30px;
+        }
+
+        .icon {
+            width: 80px;
+            height: 80px;
+            margin: auto;
+            border-radius: 50%;
+            background: #dcfce7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: #16a34a;
+        }
+
+        .icon.failed {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        h1 {
+            margin-top: 25px;
+            color: #1e3a8a;
+            font-size: 28px;
+        }
+
+        p {
+            margin-top: 12px;
+            color: #6b7280;
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 12px 25px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="card">
+
+        <div class="logo">
+            Class+
+        </div>
+
+        <div class="icon{% if failed %} failed{% endif %}">
+            {% if failed %}!{% else %}✓{% endif %}
+        </div>
+
+        <h1>
+            {% if failed %}Attendance Not Marked{% else %}Attendance Updated{% endif %}
+        </h1>
+
+        <p>
+            {{ message }}
+        </p>
+
+        <a
+            href="{% url 'student_dashboard' %}"
+            class="btn"
+        >
+            Go to Student Dashboard
+        </a>
+
+    </div>
+
+</body>
+
+</html>

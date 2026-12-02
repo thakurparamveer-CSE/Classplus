@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Quizzes - Class+</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f4f7fb;
+            color: #1f2937;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 50px auto;
+        }
+
+        .header {
+            margin-bottom: 30px;
+        }
+
+        .back {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        h1 {
+            color: #1e3a8a;
+            margin: 15px 0 5px;
+        }
+
+        .subtitle {
+            color: #6b7280;
+            margin-bottom: 25px;
+        }
+
+        .quiz-box {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 18px;
+
+            box-shadow:
+                0 3px 12px
+                rgba(0, 0, 0, 0.06);
+        }
+
+        .quiz-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #1e3a8a;
+            margin-bottom: 10px;
+        }
+
+        .quiz-type {
+            display: inline-block;
+
+            padding: 5px 10px;
+
+            border-radius: 20px;
+
+            font-size: 12px;
+
+            font-weight: bold;
+
+            margin-bottom: 12px;
+        }
+
+        .revision {
+            background: #e8f0ff;
+            color: #1769ff;
+        }
+
+        .engagement {
+            background: #fff3cd;
+            color: #946200;
+        }
+
+        .quiz-info {
+            color: #6b7280;
+            line-height: 1.8;
+            margin-bottom: 18px;
+        }
+
+        .status {
+            display: inline-block;
+
+            padding: 5px 10px;
+
+            border-radius: 20px;
+
+            font-size: 12px;
+
+            font-weight: bold;
+        }
+
+        .status-draft {
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        .status-published {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .manage-btn,
+        .result-btn,
+        .publish-btn {
+            display: inline-block;
+
+            padding: 10px 15px;
+
+            color: white;
+
+            text-decoration: none;
+
+            border-radius: 8px;
+
+            font-weight: bold;
+
+            font-size: 13px;
+        }
+
+        .manage-btn {
+            background: #2563eb;
+        }
+
+        .manage-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .result-btn {
+            background: #7c3aed;
+        }
+
+        .result-btn:hover {
+            background: #6d28d9;
+        }
+
+        .publish-btn {
+            background: #16a34a;
+        }
+
+        .publish-btn:hover {
+            background: #15803d;
+        }
+
+        .published-label {
+            color: #15803d;
+
+            font-size: 13px;
+
+            font-weight: bold;
+
+            padding: 10px 0;
+        }
+
+        .create-btn {
+            display: inline-block;
+
+            margin-top: 10px;
+
+            padding: 12px 18px;
+
+            background: #16a34a;
+
+            color: white;
+
+            text-decoration: none;
+
+            border-radius: 8px;
+
+            font-weight: bold;
+        }
+
+        .create-btn:hover {
+            background: #15803d;
+        }
+
+        .empty {
+            background: white;
+
+            padding: 35px;
+
+            text-align: center;
+
+            border-radius: 12px;
+
+            color: #6b7280;
+        }
+
+        @media (max-width: 650px) {
+
+            .container {
+                width: 92%;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .manage-btn,
+            .result-btn,
+            .publish-btn {
+                text-align: center;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <div class="header">
+
+
+        <a
+            class="back"
+            href="{% url 'teacher_dashboard' %}"
+        >
+            ← Back to Teacher Dashboard
+        </a>
+
+
+        <h1>
+            Manage Quizzes
+        </h1>
+
+
+        <p class="subtitle">
+            Create, prepare and publish quizzes for your students.
+        </p>
+
+
+    </div>
+
+
+    {% for quiz in quizzes %}
+
+
+        <div class="quiz-box">
+
+
+            <div class="quiz-title">
+                {{ quiz.title }}
+            </div>
+
+
+            {% if quiz.quiz_type == "engagement" %}
+
+                <span class="quiz-type engagement">
+                    Engagement Quiz
+                </span>
+
+            {% else %}
+
+                <span class="quiz-type revision">
+                    Revision Quiz
+                </span>
+
+            {% endif %}
+
+
+            <div class="quiz-info">
+
+
+                <strong>Subject:</strong>
+                {{ quiz.subject }}
+
+                <br>
+
+
+                <strong>Questions:</strong>
+                {{ quiz.question_set.count }}
+
+                <br>
+
+
+                <strong>Status:</strong>
+
+                {% if quiz.active %}
+
+                    <span class="status status-published">
+                        Published
+                    </span>
+
+                {% else %}
+
+                    <span class="status status-draft">
+                        Draft
+                    </span>
+
+                {% endif %}
+
+
+                <br>
+
+
+                <strong>Created:</strong>
+                {{ quiz.created_at|date:"d M Y" }}
+
+
+            </div>
+
+
+            <div class="buttons">
+
+
+                <a
+                    class="manage-btn"
+                    href="{% url 'manage_questions' quiz.id %}"
+                >
+                    Manage Questions →
+                </a>
+
+
+                <a
+                    class="result-btn"
+                    href="{% url 'teacher_quiz_results' quiz.id %}"
+                >
+                    View Results →
+                </a>
+
+
+                
+{% if not quiz.active %}
+
+    <form
+        method="GET"
+        action="{% url 'publish_quiz' quiz.id %}"
+    >
+        <button
+            type="submit"
+            class="publish-btn"
+            style="border: none; cursor: pointer;"
+        >
+            Give to Students →
+        </button>
+    </form>
+
+{% else %}
+
+    <span class="published-label">
+        ✓ Available to Students
+    </span>
+
+{% endif %}
+
+
+
+            </div>
+
+
+        </div>
+
+
+    {% empty %}
+
+
+        <div class="empty">
+
+            <h2>
+                No quizzes created yet.
+            </h2>
+
+            <p>
+                Create your first quiz to get started.
+            </p>
+
+        </div>
+
+
+    {% endfor %}
+
+
+    <a
+        class="create-btn"
+        href="{% url 'create_quiz' %}"
+    >
+        + Create New Quiz
+    </a>
+
+
+</div>
+
+
+</body>
+
+</html>

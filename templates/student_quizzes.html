@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Student Quizzes - Class+</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #1f2937;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            height: 70px;
+            background: #2563eb;
+            color: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 50px;
+
+            box-shadow:
+                0 3px 12px rgba(0,0,0,0.12);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .portal {
+            font-size: 14px;
+        }
+
+        /* MAIN */
+
+        .container {
+            width: 90%;
+            max-width: 900px;
+            margin: 40px auto;
+        }
+
+        /* PAGE HEADER */
+
+        .page-header {
+            background: white;
+            padding: 30px;
+
+            border-radius: 16px;
+
+            box-shadow:
+                0 5px 20px rgba(0,0,0,0.07);
+
+            margin-bottom: 25px;
+        }
+
+        .page-header h1 {
+            color: #1e3a8a;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            color: #6b7280;
+        }
+
+        /* QUIZ CARD */
+
+        .quiz-card {
+            background: white;
+
+            padding: 25px;
+
+            border-radius: 16px;
+
+            margin-bottom: 20px;
+
+            box-shadow:
+                0 5px 20px rgba(0,0,0,0.06);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 20px;
+        }
+
+        .quiz-info h2 {
+            color: #1e3a8a;
+            margin-bottom: 8px;
+        }
+
+        .quiz-info p {
+            color: #6b7280;
+            margin-bottom: 12px;
+        }
+
+        .subject {
+            display: inline-block;
+
+            background: #dbeafe;
+
+            color: #1d4ed8;
+
+            padding: 6px 12px;
+
+            border-radius: 20px;
+
+            font-size: 13px;
+
+            font-weight: bold;
+        }
+
+        /* START BUTTON */
+
+        .start-btn {
+            display: inline-block;
+
+            padding: 12px 20px;
+
+            background: #2563eb;
+
+            color: white;
+
+            text-decoration: none;
+
+            border-radius: 9px;
+
+            font-weight: bold;
+
+            white-space: nowrap;
+
+            transition: 0.2s;
+        }
+
+        .start-btn:hover {
+            background: #1d4ed8;
+        }
+
+        /* EMPTY */
+
+        .empty {
+            background: white;
+
+            padding: 50px;
+
+            text-align: center;
+
+            border-radius: 16px;
+
+            box-shadow:
+                0 5px 20px rgba(0,0,0,0.06);
+        }
+
+        .empty h2 {
+            color: #1e3a8a;
+            margin-bottom: 10px;
+        }
+
+        .empty p {
+            color: #6b7280;
+        }
+
+        /* BACK */
+
+        .back {
+            display: inline-block;
+
+            margin-top: 25px;
+
+            color: #2563eb;
+
+            text-decoration: none;
+
+            font-weight: 600;
+        }
+
+        .back:hover {
+            text-decoration: underline;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                padding: 0 20px;
+            }
+
+            .container {
+                width: 92%;
+                margin-top: 25px;
+            }
+
+            .quiz-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .start-btn {
+                width: 100%;
+                text-align: center;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- NAVBAR -->
+
+    <div class="navbar">
+
+        <div class="logo">
+            Class+
+        </div>
+
+        <div class="portal">
+            Student Portal
+        </div>
+
+    </div>
+
+
+    <!-- MAIN -->
+
+    <div class="container">
+
+
+        <!-- HEADER -->
+
+        <div class="page-header">
+
+            <h1>
+                Available Quizzes
+            </h1>
+
+            <p>
+                Select a quiz and test your knowledge.
+            </p>
+
+        </div>
+
+
+        <!-- QUIZ LIST -->
+
+        {% if quizzes %}
+
+            {% for quiz in quizzes %}
+
+                <div class="quiz-card">
+
+                    <div class="quiz-info">
+
+                        <h2>
+                            {{ quiz.title }}
+                        </h2>
+
+                        <p>
+                            Quiz created by {{ quiz.teacher.user.username }}
+                        </p>
+
+                        <span class="subject">
+                            {{ quiz.subject }}
+                        </span>
+
+                    </div>
+
+
+                    <div>
+
+                        {% if quiz.id in attempted_quizzes %}
+
+                            <span class="subject">
+                                Already Attempted ✓
+                            </span>
+
+                        {% else %}
+
+                            <a
+                                class="start-btn"
+                                href="{% url 'attempt_quiz' quiz.id %}"
+                            >
+                                Start Quiz →
+                            </a>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty">
+
+                <h2>
+                    No Quizzes Available
+                </h2>
+
+                <p>
+                    There are no active quizzes available right now.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- BACK -->
+
+        <a
+            class="back"
+            href="{% url 'student_dashboard' %}"
+        >
+            ← Back to Dashboard
+        </a>
+
+
+    </div>
+
+
+</body>
+
+</html>

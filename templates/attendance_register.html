@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Attendance Register | Class+</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fc;
+            color: #172b4d;
+        }
+
+        .navbar {
+            min-height: 70px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 7%;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #1769ff;
+        }
+
+        .nav-link {
+            background: #eef3ff;
+            color: #1769ff;
+            padding: 9px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .nav-link:hover {
+            background: #1769ff;
+            color: white;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 35px auto;
+        }
+
+        h1 {
+            margin: 0 0 6px;
+            font-size: 30px;
+        }
+
+        .subtitle {
+            margin: 0 0 25px;
+            color: #64748b;
+        }
+
+        .card {
+            background: white;
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+            margin-bottom: 25px;
+        }
+
+        .card h2 {
+            margin: 0 0 16px;
+            font-size: 19px;
+        }
+
+        .date-form {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .date-form label {
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .date-form input[type="date"] {
+            padding: 11px 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 11px 18px;
+            border: none;
+            border-radius: 9px;
+            background: #1769ff;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #0d55d9;
+        }
+
+        .btn.small {
+            padding: 8px 14px;
+            font-size: 13px;
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 18px;
+        }
+
+        .chips span {
+            font-size: 13px;
+            color: #64748b;
+            align-self: center;
+        }
+
+        .chip {
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: #eef3ff;
+            color: #1769ff;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .chip:hover,
+        .chip.active {
+            background: #1769ff;
+            color: white;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #b91c1c;
+            padding: 12px 14px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .table-scroll {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 13px 12px;
+            border-bottom: 1px solid #eef1f6;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        th {
+            background: #f8fafc;
+            color: #475569;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #64748b;
+        }
+
+        .present {
+            color: #16a34a;
+            font-weight: bold;
+        }
+
+        .absent {
+            color: #dc2626;
+            font-weight: bold;
+        }
+
+        @media (max-width: 700px) {
+            .navbar {
+                padding: 12px 5%;
+            }
+
+            .container {
+                width: 94%;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            Class+
+        </div>
+
+        <a href="{% url 'teacher_dashboard' %}" class="nav-link">
+            ← Dashboard
+        </a>
+
+    </nav>
+
+
+    <main class="container">
+
+        <h1>Classroom / Attendance Register</h1>
+
+        <p class="subtitle">
+            Pick a date to see every lecture you conducted that day.
+            Open a lecture to see who was present and who was absent.
+        </p>
+
+
+        {% if error %}
+
+            <div class="error">
+                {{ error }}
+            </div>
+
+        {% endif %}
+
+
+        <div class="card">
+
+            <form method="GET" class="date-form">
+
+                <label for="date">Date</label>
+
+                <input
+                    type="date"
+                    id="date"
+                    name="date"
+                    value="{{ selected_date|date:'Y-m-d' }}"
+                    required
+                >
+
+                <button type="submit" class="btn">
+                    View Sessions
+                </button>
+
+                <a href="{% url 'create_attendance_session' %}" class="btn">
+                    + New Attendance Session
+                </a>
+
+            </form>
+
+            {% if recent_dates %}
+
+                <div class="chips">
+
+                    <span>Previous dates:</span>
+
+                    {% for d in recent_dates %}
+
+                        <a
+                            class="chip{% if d == selected_date %} active{% endif %}"
+                            href="?date={{ d|date:'Y-m-d' }}"
+                        >
+                            {{ d|date:"d M Y" }}
+                        </a>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <div class="card">
+
+            <h2>Sessions on {{ selected_date|date:"d M Y" }}</h2>
+
+            {% if session_rows %}
+
+                <div class="table-scroll">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Class</th>
+                            <th>Section</th>
+                            <th>Subject</th>
+                            <th>Students</th>
+                            <th>Present</th>
+                            <th>Absent</th>
+                            <th>Attendance</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for row in session_rows %}
+
+                        <tr>
+
+                            <td>{{ forloop.counter }}</td>
+
+                            <td>{{ row.session.student_class|default:"-" }}</td>
+
+                            <td>{{ row.session.section|default:"-" }}</td>
+
+                            <td>{{ row.session.subject }}</td>
+
+                            <td>{{ row.total }}</td>
+
+                            <td class="present">{{ row.present }}</td>
+
+                            <td class="absent">{{ row.absent }}</td>
+
+                            <td>{{ row.percentage|floatformat:"-1" }}%</td>
+
+                            <td>
+                                <a
+                                    class="btn small"
+                                    href="{% url 'attendance_register_session' row.session.id %}"
+                                >
+                                    Open Register →
+                                </a>
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+                </div>
+
+            {% else %}
+
+                <div class="empty">
+                    You did not conduct any attendance session on this date.
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

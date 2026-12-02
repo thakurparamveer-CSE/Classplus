@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{{ quiz.title }} - Class+</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #1f2937;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            height: 70px;
+            background: #2563eb;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 50px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .portal {
+            font-size: 14px;
+        }
+
+        /* MAIN */
+
+        .container {
+            width: 90%;
+            max-width: 850px;
+            margin: 40px auto;
+        }
+
+        /* QUIZ HEADER */
+
+        .quiz-header {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+            margin-bottom: 25px;
+        }
+
+        .quiz-header h1 {
+            color: #1e3a8a;
+            margin-bottom: 10px;
+        }
+
+        .quiz-header p {
+            color: #6b7280;
+        }
+
+        .subject {
+            display: inline-block;
+            margin-top: 15px;
+            background: #dbeafe;
+            color: #1d4ed8;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        /* RESULT */
+
+        .result {
+            background: #eff6ff;
+            border: 1px solid #93c5fd;
+            padding: 25px;
+            border-radius: 16px;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .result h2 {
+            color: #1e3a8a;
+            margin-bottom: 10px;
+        }
+
+        .score {
+            font-size: 34px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .result p {
+            margin-top: 8px;
+            color: #4b5563;
+        }
+
+        /* QUESTION */
+
+        .question-card {
+            background: white;
+            padding: 28px;
+            margin-bottom: 20px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+        }
+
+        .question-number {
+            color: #2563eb;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .question-card h2 {
+            font-size: 19px;
+            line-height: 1.5;
+            margin-bottom: 22px;
+            color: #111827;
+        }
+
+        /* OPTIONS */
+
+        .option {
+            display: block;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .option:hover {
+            border-color: #2563eb;
+            background: #eff6ff;
+        }
+
+        .option input {
+            margin-right: 10px;
+            accent-color: #2563eb;
+        }
+
+        /* SUBMIT */
+
+        .submit-section {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+            text-align: center;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 9px;
+            background: #2563eb;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #1d4ed8;
+        }
+
+        /* BACK */
+
+        .error-box {
+            background: #fee2e2;
+            color: #b91c1c;
+            padding: 16px 18px;
+            border-radius: 12px;
+            margin-bottom: 22px;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .back:hover {
+            text-decoration: underline;
+        }
+
+        /* EMPTY */
+
+        .empty {
+            background: white;
+            padding: 50px;
+            text-align: center;
+            border-radius: 16px;
+        }
+
+        .empty h2 {
+            color: #1e3a8a;
+            margin-bottom: 10px;
+        }
+
+        .empty p {
+            color: #6b7280;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                padding: 0 20px;
+            }
+
+            .container {
+                width: 92%;
+                margin-top: 25px;
+            }
+
+            .quiz-header {
+                padding: 22px;
+            }
+
+            .question-card {
+                padding: 22px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <div class="navbar">
+
+        <div class="logo">
+            Class+
+        </div>
+
+        <div class="portal">
+            Student Portal
+        </div>
+
+    </div>
+
+
+    <!-- MAIN -->
+
+    <div class="container">
+
+        <!-- QUIZ HEADER -->
+
+        <div class="quiz-header">
+
+            <h1>
+                {{ quiz.title }}
+            </h1>
+
+            <p>
+                Answer all questions and submit your quiz.
+            </p>
+
+            <span class="subject">
+                {{ quiz.subject }}
+            </span>
+
+        </div>
+
+
+        <!-- ERROR -->
+
+        {% if error %}
+        <div class="error-box">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        <!-- RESULT -->
+
+        {% if submitted %}
+
+        <div class="result">
+
+            <h2>
+                Quiz Submitted Successfully! 🎉
+            </h2>
+
+            <div class="score">
+                {{ score }} / {{ total_questions }}
+            </div>
+
+            <p>
+                You answered
+                {{ score }}
+                question(s) correctly.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- SHOW QUESTIONS ONLY BEFORE SUBMISSION -->
+
+        {% if blocked %}
+        {% elif questions and not submitted %}
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {% for question in questions %}
+
+            <div class="question-card">
+
+                <div class="question-number">
+                    Question {{ forloop.counter }}
+                </div>
+
+                <h2>
+                    {{ question.question_text }}
+                </h2>
+
+
+                <!-- OPTION A -->
+
+                <label class="option">
+
+                    <input
+                        type="radio"
+                        name="question_{{ question.id }}"
+                        value="A"
+                    >
+
+                    A. {{ question.option_a }}
+
+                </label>
+
+
+                <!-- OPTION B -->
+
+                <label class="option">
+
+                    <input
+                        type="radio"
+                        name="question_{{ question.id }}"
+                        value="B"
+                    >
+
+                    B. {{ question.option_b }}
+
+                </label>
+
+
+                <!-- OPTION C -->
+
+                <label class="option">
+
+                    <input
+                        type="radio"
+                        name="question_{{ question.id }}"
+                        value="C"
+                    >
+
+                    C. {{ question.option_c }}
+
+                </label>
+
+
+                <!-- OPTION D -->
+
+                <label class="option">
+
+                    <input
+                        type="radio"
+                        name="question_{{ question.id }}"
+                        value="D"
+                    >
+
+                    D. {{ question.option_d }}
+
+                </label>
+
+            </div>
+
+            {% endfor %}
+
+
+            <!-- SUBMIT BUTTON -->
+
+            <div class="submit-section">
+
+                <button
+                    type="submit"
+                    class="submit-btn"
+                >
+
+                    Submit Quiz ✓
+
+                </button>
+
+            </div>
+
+        </form>
+
+
+        {% elif not questions %}
+
+
+        <!-- NO QUESTIONS -->
+
+        <div class="empty">
+
+            <h2>
+                No Questions Available
+            </h2>
+
+            <p>
+                This quiz does not have any questions yet.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- BACK -->
+
+        <a
+            class="back"
+            href="{% url 'student_quizzes' %}"
+        >
+
+            ← Back to Quizzes
+
+        </a>
+
+
+    </div>
+
+</body>
+
+</html>

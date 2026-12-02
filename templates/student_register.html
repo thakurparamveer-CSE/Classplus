@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Student Registration | Class+</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #eef6ff, #ffffff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            width: 400px;
+            background: white;
+            padding: 40px;
+            border-radius: 18px;
+            box-shadow: 0 10px 35px rgba(22, 119, 255, 0.15);
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+            color: #1677ff;
+            margin-bottom: 8px;
+        }
+
+        .logo span {
+            color: #0b5ed7;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 28px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #222;
+            font-size: 24px;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d5dce5;
+            border-radius: 9px;
+            font-size: 14px;
+            margin-bottom: 17px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #1677ff;
+            box-shadow: 0 0 0 3px rgba(22, 119, 255, 0.08);
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #1677ff;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0d65dc;
+        }
+
+        .error {
+            background: #ffecec;
+            color: #d93025;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .row {
+            display: flex;
+            gap: 12px;
+        }
+
+        .row > div {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .login {
+            text-align: center;
+            margin-top: 22px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .login a {
+            color: #1677ff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back {
+            text-align: center;
+            margin-top: 18px;
+        }
+
+        .back a {
+            color: #666;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back a:hover {
+            color: #1677ff;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">
+        🎓 Class<span>+</span>
+    </div>
+
+    <p class="subtitle">
+        Student Learning & Support System
+    </p>
+
+    <h1>
+        Create Student Account
+    </h1>
+
+
+    {% if error %}
+
+        <div class="error">
+            {{ error }}
+        </div>
+
+    {% endif %}
+
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+
+        <label>
+            Full Name
+        </label>
+
+        <input
+            type="text"
+            name="full_name"
+            value="{{ form.full_name }}"
+            placeholder="Enter your full name"
+            required
+        >
+
+
+        <label>
+            Email
+        </label>
+
+        <input
+            type="email"
+            name="email"
+            value="{{ form.email }}"
+            placeholder="Enter your email"
+            required
+        >
+
+
+        <label>
+            Roll No.
+        </label>
+
+        <input
+            type="text"
+            name="student_id"
+            value="{{ form.student_id }}"
+            placeholder="Enter your roll number"
+            required
+        >
+
+
+        <div class="row">
+
+            <div>
+
+                <label>
+                    Class
+                </label>
+
+                <input
+                    type="text"
+                    name="student_class"
+                    value="{{ form.student_class }}"
+                    placeholder="e.g. SE or 10"
+                    list="class-list"
+                    maxlength="50"
+                    required
+                >
+
+            </div>
+
+            <div>
+
+                <label>
+                    Section
+                </label>
+
+                <input
+                    type="text"
+                    name="section"
+                    value="{{ form.section }}"
+                    placeholder="e.g. A"
+                    list="section-list"
+                    maxlength="20"
+                    required
+                >
+
+            </div>
+
+        </div>
+
+        <datalist id="class-list">
+            {% for c in class_options %}
+                <option value="{{ c }}">
+            {% endfor %}
+        </datalist>
+
+        <datalist id="section-list">
+            {% for sec in section_options %}
+                <option value="{{ sec }}">
+            {% endfor %}
+        </datalist>
+
+
+        <label>
+            Username
+        </label>
+
+        <input
+            type="text"
+            name="username"
+            value="{{ form.username }}"
+            placeholder="Choose a username"
+            required
+        >
+
+
+        <label>
+            Password
+        </label>
+
+        <input
+            type="password"
+            name="password"
+            placeholder="Create a password"
+            required
+        >
+
+
+        <button type="submit">
+            Create Account
+        </button>
+
+    </form>
+
+
+    <div class="login">
+
+        Already have an account?
+
+        <a href="{% url 'student_login' %}">
+            Login
+        </a>
+
+    </div>
+
+
+    <div class="back">
+
+        <a href="{% url 'home' %}">
+            ← Back to Home
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

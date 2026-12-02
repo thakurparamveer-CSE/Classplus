@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Question - Class+</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #1f2937;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            margin: 50px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+
+            box-shadow:
+                0 5px 20px rgba(0,0,0,0.07);
+        }
+
+        h1 {
+            color: #1e3a8a;
+            margin-bottom: 8px;
+        }
+
+        .quiz-name {
+            color: #6b7280;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            margin-top: 18px;
+        }
+
+        input[type="text"],
+        textarea,
+        select {
+
+            width: 100%;
+
+            padding: 12px;
+
+            border: 1px solid #d1d5db;
+
+            border-radius: 8px;
+
+            font-size: 15px;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .update-btn {
+
+            width: 100%;
+
+            margin-top: 25px;
+
+            padding: 14px;
+
+            border: none;
+
+            border-radius: 9px;
+
+            background: #2563eb;
+
+            color: white;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+        .update-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .success {
+
+            background: #dcfce7;
+
+            color: #166534;
+
+            padding: 12px;
+
+            border-radius: 8px;
+
+            margin-bottom: 20px;
+
+            font-weight: bold;
+        }
+
+        .back {
+
+            display: inline-block;
+
+            margin-top: 25px;
+
+            color: #2563eb;
+
+            text-decoration: none;
+
+            font-weight: 600;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>
+            Edit Question
+        </h1>
+
+        <p class="quiz-name">
+            Quiz: {{ question.quiz.title }}
+        </p>
+
+
+        {% if success %}
+
+            <div class="success">
+                {{ success }}
+            </div>
+
+        {% endif %}
+
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+
+            <label>
+                Question
+            </label>
+
+            <textarea
+                name="question_text"
+                required
+            >{{ question.question_text }}</textarea>
+
+
+            <label>
+                Option A
+            </label>
+
+            <input
+                type="text"
+                name="option_a"
+                value="{{ question.option_a }}"
+                required
+            >
+
+
+            <label>
+                Option B
+            </label>
+
+            <input
+                type="text"
+                name="option_b"
+                value="{{ question.option_b }}"
+                required
+            >
+
+
+            <label>
+                Option C
+            </label>
+
+            <input
+                type="text"
+                name="option_c"
+                value="{{ question.option_c }}"
+                required
+            >
+
+
+            <label>
+                Option D
+            </label>
+
+            <input
+                type="text"
+                name="option_d"
+                value="{{ question.option_d }}"
+                required
+            >
+
+
+            <label>
+                Correct Option
+            </label>
+
+            <select
+                name="correct_option"
+                required
+            >
+
+                <option value="A"
+                    {% if question.correct_option == "A" %}
+                        selected
+                    {% endif %}
+                >
+                    A
+                </option>
+
+                <option value="B"
+                    {% if question.correct_option == "B" %}
+                        selected
+                    {% endif %}
+                >
+                    B
+                </option>
+
+                <option value="C"
+                    {% if question.correct_option == "C" %}
+                        selected
+                    {% endif %}
+                >
+                    C
+                </option>
+
+                <option value="D"
+                    {% if question.correct_option == "D" %}
+                        selected
+                    {% endif %}
+                >
+                    D
+                </option>
+
+            </select>
+
+
+            <button
+                type="submit"
+                class="update-btn"
+            >
+                Update Question ✓
+            </button>
+
+        </form>
+
+
+        <a
+            class="back"
+            href="{% url 'manage_quizzes' %}"
+        >
+            ← Back to Manage Quizzes
+        </a>
+
+    </div>
+
+</div>
+
+
+</body>
+
+</html>

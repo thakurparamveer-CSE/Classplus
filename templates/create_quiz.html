@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Create Quiz - Class+</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f4f7fb;
+            color: #1f2937;
+        }
+
+        .container {
+            width: 600px;
+            max-width: 92%;
+            margin: 60px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+
+            box-shadow:
+                0 5px 20px
+                rgba(0, 0, 0, 0.08);
+        }
+
+        h1 {
+            color: #1e3a8a;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #6b7280;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+
+            margin-bottom: 22px;
+
+            font-size: 15px;
+            background: white;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        .quiz-type-box {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 12px;
+
+            margin-bottom: 25px;
+        }
+
+        .quiz-option {
+            border: 1px solid #d1d5db;
+
+            border-radius: 10px;
+
+            padding: 14px;
+
+            cursor: pointer;
+
+            background: white;
+        }
+
+        .quiz-option:hover {
+            border-color: #2563eb;
+            background: #f8fbff;
+        }
+
+        .quiz-option input {
+            width: auto;
+            margin: 0 8px 0 0;
+        }
+
+        .quiz-option strong {
+            color: #1e3a8a;
+        }
+
+        .info {
+            background: #eff6ff;
+            color: #1e40af;
+
+            padding: 12px;
+
+            border-radius: 8px;
+
+            font-size: 13px;
+
+            margin-bottom: 22px;
+        }
+
+        button {
+            width: 100%;
+
+            padding: 14px;
+
+            background: #2563eb;
+
+            color: white;
+
+            border: none;
+
+            border-radius: 8px;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .back {
+            display: block;
+
+            text-align: center;
+
+            margin-top: 20px;
+
+            color: #2563eb;
+
+            text-decoration: none;
+        }
+
+        .error {
+            background: #fee2e2;
+
+            color: #b91c1c;
+
+            padding: 12px;
+
+            border-radius: 8px;
+
+            margin-bottom: 20px;
+
+            font-size: 14px;
+
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+
+            .quiz-type-box {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                margin: 30px auto;
+                padding: 25px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <div class="container">
+
+        <h1>
+            Create New Quiz 📝
+        </h1>
+
+        <p class="subtitle">
+            Create a revision or end-of-lecture engagement quiz.
+        </p>
+
+
+        {% if error %}
+
+            <div class="error">
+                {{ error }}
+            </div>
+
+        {% endif %}
+
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+
+            <!-- QUIZ TITLE -->
+
+            <label>
+                Quiz Title
+            </label>
+
+            <input
+                type="text"
+                name="title"
+                placeholder="Enter quiz title"
+                required
+            >
+
+
+            <!-- SUBJECT -->
+
+            <label>
+                Subject
+            </label>
+
+            <input
+                type="text"
+                name="subject"
+                placeholder="Enter subject name"
+                required
+            >
+
+
+            <!-- QUIZ TYPE -->
+
+            <label>
+                Quiz Type
+            </label>
+
+            <div class="quiz-type-box">
+
+                <label class="quiz-option">
+
+                    <input
+                        type="radio"
+                        name="quiz_type"
+                        value="revision"
+                        checked
+                    >
+
+                    <strong>
+                        Revision Quiz
+                    </strong>
+
+                    <br>
+
+                    <small>
+                        Quick quiz based on previous lecture topics.
+                    </small>
+
+                </label>
+
+
+                <label class="quiz-option">
+
+                    <input
+                        type="radio"
+                        name="quiz_type"
+                        value="engagement"
+                    >
+
+                    <strong>
+                        Engagement Quiz
+                    </strong>
+
+                    <br>
+
+                    <small>
+                        Mandatory end-of-lecture participation quiz.
+                    </small>
+
+                </label>
+
+            </div>
+
+
+            <!-- INFORMATION -->
+
+            <div class="info">
+
+                Attendance Session will be selected later
+                when you choose <strong>Give to Students</strong>.
+
+            </div>
+
+
+            <!-- CREATE -->
+
+            <button type="submit">
+                Create Quiz →
+            </button>
+
+        </form>
+
+
+        <a
+            class="back"
+            href="{% url 'teacher_dashboard' %}"
+        >
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+</body>
+
+</html>

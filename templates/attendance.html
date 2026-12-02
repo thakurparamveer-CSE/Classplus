@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Attendance | Class+</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #1f2937;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: white;
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: #2563eb;
+            font-weight: 600;
+        }
+
+        /* MAIN */
+
+        .container {
+            width: 92%;
+            max-width: 1200px;
+            margin: 35px auto;
+        }
+
+        .header {
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #6b7280;
+        }
+
+        /* OVERVIEW */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        .card h3 {
+            color: #6b7280;
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .card .value {
+            font-size: 30px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        /* SECTION */
+
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        .section h2 {
+            margin-bottom: 20px;
+        }
+
+        /* GRAPH */
+
+        .graph {
+            display: flex;
+            align-items: flex-end;
+            gap: 25px;
+            height: 250px;
+            padding: 20px;
+            border-bottom: 2px solid #ddd;
+            overflow-x: auto;
+        }
+
+        .bar-box {
+            min-width: 70px;
+            text-align: center;
+        }
+
+        .bar {
+            width: 45px;
+            margin: auto;
+            background: #2563eb;
+            border-radius: 6px 6px 0 0;
+            transition: 0.3s;
+        }
+
+        .bar:hover {
+            opacity: 0.8;
+        }
+
+        .bar-value {
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+        .bar-label {
+            margin-top: 10px;
+            font-size: 13px;
+            color: #555;
+        }
+
+        /* TABLE */
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 14px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+
+        th {
+            background: #f8fafc;
+        }
+
+        .present {
+            color: #16a34a;
+            font-weight: bold;
+        }
+
+        .absent {
+            color: #dc2626;
+            font-weight: bold;
+        }
+
+        /* TIMETABLE */
+
+        .schedule-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 15px;
+        }
+
+        .change-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .change-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .save-btn {
+            background: #16a34a;
+            color: white;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-left: 8px;
+        }
+
+        .cancel-btn {
+            background: #6b7280;
+            color: white;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-left: 8px;
+        }
+
+        .edit-controls {
+            display: none;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f1f5f9;
+            border-radius: 10px;
+        }
+
+        .edit-controls.show {
+            display: block;
+        }
+
+        .schedule-table {
+            overflow-x: auto;
+        }
+
+        .schedule-table table {
+            min-width: 900px;
+        }
+
+        .schedule-table th {
+            text-align: center;
+            background: #eff6ff;
+        }
+
+        .schedule-table td {
+            text-align: center;
+            min-width: 100px;
+            vertical-align: middle;
+            font-weight: 600;
+        }
+
+        .schedule-table .lecture-row th {
+            background: #f8fafc;
+            font-size: 12px;
+        }
+
+        .schedule-table .lab {
+            background: #f1a7a7;
+            line-height: 1.5;
+        }
+
+        .schedule-table .project {
+            background: #f7b267;
+        }
+
+        .schedule-table .free {
+            color: #777;
+            font-size: 20px;
+        }
+
+        .schedule-table td[contenteditable="true"] {
+            background: #ffffff;
+            outline: 2px solid #2563eb;
+            cursor: text;
+        }
+
+        .schedule-cell {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .schedule-cell:focus {
+            outline: 2px solid #2563eb;
+            border-color: #2563eb;
+        }
+
+        .lunch {
+            background: #fef3c7 !important;
+            font-weight: bold;
+        }
+
+        /* NOTICE */
+        .notice {
+            background: #fef3c7;
+            color: #92400e;
+            padding: 14px 18px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        .notice a {
+            color: #1d4ed8;
+            font-weight: bold;
+        }
+        .table-scroll {
+            overflow-x: auto;
+        }
+        /* EMPTY */
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #777;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 800px) {
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar {
+                padding: 15px 20px;
+            }
+
+            .container {
+                width: 94%;
+            }
+
+            .schedule-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+    <div class="logo">
+        🎓 Class+
+    </div>
+
+    <div class="nav-right">
+
+        <a href="{% url 'student_dashboard' %}" class="back-btn">
+            ← Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+
+<div class="container">
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <h1>Attendance</h1>
+
+        <p>
+            Track your lecture attendance and weekly schedule.
+        </p>
+
+    </div>
+
+
+    {% if class_missing %}
+    <div class="notice">
+        Your Class and Section are not set, so only the lectures you have
+        attended are listed. Please
+        <a href="{% url 'edit_student_details' %}">add your Class and Section</a>
+        to see all lectures of your class, including the ones you missed.
+    </div>
+    {% endif %}
+
+
+    <!-- OVERVIEW -->
+
+    <div class="cards">
+
+        <div class="card">
+
+            <h3>Total Lectures</h3>
+
+            <div class="value">
+                {{ total_lectures }}
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>Lectures Attended</h3>
+
+            <div class="value">
+                {{ lectures_attended }}
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>Lectures Missed</h3>
+
+            <div class="value">
+                {{ lectures_missed }}
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>Attendance Percentage</h3>
+
+            <div class="value">
+                {{ attendance_percentage|floatformat:"-1" }}%
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- SUBJECT GRAPH -->
+
+    <div class="section">
+
+        <h2>Subject-wise Attendance</h2>
+
+        <div class="graph" id="attendanceGraph"></div>
+
+    </div>
+
+
+    <!-- SUBJECT SUMMARY -->
+
+    <div class="section">
+
+        <h2>Subject Attendance Summary</h2>
+
+        <div id="subjectSummary"></div>
+
+    </div>
+
+
+    <!-- LECTURE RECORDS -->
+
+    <div class="section">
+
+        <h2>Lecture-wise Attendance</h2>
+
+        {% if records %}
+
+        <div class="table-scroll">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Date</th>
+
+                    <th>Class</th>
+
+                    <th>Section</th>
+
+                    <th>Subject</th>
+
+                    <th>Teacher</th>
+
+                    <th>Status</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for record in records %}
+
+                <tr>
+
+                    <td>{{ record.date|date:"d M Y" }}</td>
+
+                    <td>{{ record.student_class|default:"-" }}</td>
+
+                    <td>{{ record.section|default:"-" }}</td>
+
+                    <td>{{ record.subject }}</td>
+
+                    <td>{{ record.teacher }}</td>
+
+                    <td>
+
+                        {% if record.present %}
+
+                        <span class="present">
+                            Present ✓
+                        </span>
+
+                        {% else %}
+
+                        <span class="absent">
+                            Absent ✗
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty">
+            No lectures have been held for your class yet.
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- WEEKLY TIMETABLE -->
+
+    <div class="section">
+
+        <div class="schedule-header">
+
+            <div>
+
+                <h2>Weekly Timetable</h2>
+
+                <p style="color:#6b7280;">
+                    Your weekly class schedule
+                </p>
+
+            </div>
+
+            <div>
+
+                <button
+                    type="button"
+                    class="change-btn"
+                    id="changeScheduleBtn">
+
+                    Change Schedule
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- EDIT CONTROLS -->
+
+        <div
+            class="edit-controls"
+            id="editControls">
+
+            <strong>
+                Edit your timetable
+            </strong>
+
+            <p style="margin-top:6px;color:#666;">
+                Click any subject and change its name.
+            </p>
+
+            <div style="margin-top:12px;">
+
+                <button
+                    type="button"
+                    class="save-btn"
+                    id="saveScheduleBtn">
+
+                    Save Schedule
+
+                </button>
+
+                <button
+                    type="button"
+                    class="cancel-btn"
+                    id="cancelScheduleBtn">
+
+                    Cancel
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- TIMETABLE -->
+
+        <div class="schedule-table">
+
+            <table id="scheduleTable">
+
+                <thead>
+
+                    <tr>
+                        <th rowspan="2">Day</th>
+                        <th>9:10 - 10:00</th>
+                        <th>10:00 - 10:50</th>
+                        <th>10:50 - 11:40</th>
+                        <th>11:40 - 12:30</th>
+                        <th class="lunch">12:30 - 1:30</th>
+                        <th>1:30 - 2:20</th>
+                        <th>2:20 - 3:10</th>
+                        <th>3:10 - 4:00</th>
+                        <th>4:00 - 4:50</th>
+                    </tr>
+
+                    <tr class="lecture-row">
+                        <th>Lecture 1</th>
+                        <th>Lecture 2</th>
+                        <th>Lecture 3</th>
+                        <th>Lecture 4</th>
+                        <th class="lunch">Lunch</th>
+                        <th>Lecture 5</th>
+                        <th>Lecture 6</th>
+                        <th>Lecture 7</th>
+                        <th>Lecture 8</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <th>Monday</th>
+                        <td>DS</td>
+                        <td>COA</td>
+                        <td>DSTL</td>
+                        <td>MATHS IV</td>
+
+                        <td class="lunch" rowspan="6">
+                            LUNCH
+                        </td>
+
+                        <td>TC</td>
+                        <td colspan="2" class="lab">
+                            DS (B1 BATCH) LAB 5<br>
+                            COA (B2 BATCH)
+                        </td>
+                        <td>LIBRARY</td>
+                    </tr>
+
+                    <tr>
+                        <th>Tuesday</th>
+                        <td>MATHS IV</td>
+                        <td>DS</td>
+                        <td>DSTL</td>
+                        <td>TC</td>
+                        <td>COA</td>
+                        <td>PP</td>
+                        <td colspan="2">LIBRARY</td>
+                    </tr>
+
+                    <tr>
+                        <th>Wednesday</th>
+                        <td>COA</td>
+                        <td>MATHS IV</td>
+                        <td colspan="2" class="lab">
+                            WD (B1 BATCH) LAB 3A<br>
+                            DS (B2 BATCH) LAB 3B
+                        </td>
+                        <td>PP</td>
+                        <td>DS</td>
+                        <td>DSTL</td>
+                        <td>LIBRARY</td>
+                    </tr>
+
+                    <tr>
+                        <th>Thursday</th>
+                        <td>DS</td>
+                        <td>DSTL</td>
+                        <td>MATHS IV</td>
+                        <td>COA</td>
+                        <td>TC</td>
+                        <td colspan="2" class="project">MINI PROJECT (LAB 6)</td>
+                        <td>LIBRARY</td>
+                    </tr>
+
+                    <tr>
+                        <th>Friday</th>
+                        <td>DSTL</td>
+                        <td>COA</td>
+                        <td>DS</td>
+                        <td>MATHS IV</td>
+                        <td>TC</td>
+                        <td colspan="2" class="lab">
+                            COA (B1 BATCH)<br>
+                            WD (B2 BATCH) LAB 4
+                        </td>
+                        <td>LIBRARY</td>
+                    </tr>
+
+                    <tr>
+                        <th>Saturday</th>
+                        <td>MATHS IV</td>
+                        <td>COA</td>
+                        <td>DS</td>
+                        <td>DSTL</td>
+                        <td colspan="4" class="free">—</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        
+
+    </div>
+
+</div>
+
+
+<script>
+
+    /* =========================
+       ATTENDANCE DATA
+    ========================= */
+
+    const attendanceRecords = [
+
+        {% for record in records %}
+
+        {
+            subject: "{{ record.subject|escapejs }}",
+            status: {% if record.present %}true{% else %}false{% endif %}
+        }{% if not forloop.last %},{% endif %}
+
+        {% endfor %}
+
+    ];
+
+
+    /* (overall totals are calculated on the server) */
+
+    function escapeHtml(text) {
+        const div = document.createElement("div");
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+
+    /* =========================
+       SUBJECT DATA
+    ========================= */
+
+    const subjects = {};
+
+
+    attendanceRecords.forEach(function(record) {
+
+        if (!subjects[record.subject]) {
+
+            subjects[record.subject] = {
+                total: 0,
+                attended: 0
+            };
+
+        }
+
+
+        subjects[record.subject].total++;
+
+
+        if (record.status) {
+
+            subjects[record.subject].attended++;
+
+        }
+
+    });
+
+
+    /* =========================
+       GRAPH
+    ========================= */
+
+    const graph =
+        document.getElementById(
+            "attendanceGraph"
+        );
+
+
+    Object.keys(subjects).forEach(function(subject) {
+
+        const data = subjects[subject];
+
+
+        const subjectPercentage =
+            Math.round(
+                (data.attended / data.total) * 100
+            );
+
+
+        const barBox =
+            document.createElement("div");
+
+        barBox.className = "bar-box";
+
+
+        const value =
+            document.createElement("div");
+
+        value.className = "bar-value";
+
+        value.innerText =
+            subjectPercentage + "%";
+
+
+        const bar =
+            document.createElement("div");
+
+        bar.className = "bar";
+
+        bar.style.height =
+            Math.max(
+                subjectPercentage * 1.8,
+                10
+            ) + "px";
+
+
+        const label =
+            document.createElement("div");
+
+        label.className = "bar-label";
+
+        label.innerText = subject;
+
+
+        barBox.appendChild(value);
+
+        barBox.appendChild(bar);
+
+        barBox.appendChild(label);
+
+        graph.appendChild(barBox);
+
+    });
+
+
+    /* =========================
+       SUBJECT SUMMARY
+    ========================= */
+
+    const summary =
+        document.getElementById(
+            "subjectSummary"
+        );
+
+
+    if (Object.keys(subjects).length === 0) {
+
+        summary.innerHTML =
+            '<div class="empty">No subject data available.</div>';
+
+    }
+
+    else {
+
+        const table =
+            document.createElement("table");
+
+
+        table.innerHTML = `
+
+            <thead>
+
+                <tr>
+
+                    <th>Subject</th>
+
+                    <th>Attended</th>
+
+                    <th>Total</th>
+
+                    <th>Percentage</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody></tbody>
+
+        `;
+
+
+        const tbody =
+            table.querySelector("tbody");
+
+
+        Object.keys(subjects).forEach(function(subject) {
+
+            const data =
+                subjects[subject];
+
+
+            const percent =
+                Math.round(
+                    (data.attended / data.total) * 100
+                );
+
+
+            const row =
+                document.createElement("tr");
+
+
+            row.innerHTML = `
+
+                <td>${escapeHtml(subject)}</td>
+
+                <td>${data.attended}</td>
+
+                <td>${data.total}</td>
+
+                <td>${percent}%</td>
+
+            `;
+
+
+            tbody.appendChild(row);
+
+        });
+
+
+        summary.appendChild(table);
+
+    }
+
+
+    /* =========================
+       CHANGE SCHEDULE
+    ========================= */
+
+    const changeButton =
+        document.getElementById(
+            "changeScheduleBtn"
+        );
+
+
+    const editControls =
+        document.getElementById(
+            "editControls"
+        );
+
+
+    const saveButton =
+        document.getElementById(
+            "saveScheduleBtn"
+        );
+
+
+    const cancelButton =
+        document.getElementById(
+            "cancelScheduleBtn"
+        );
+
+
+    const scheduleTable =
+        document.getElementById(
+            "scheduleTable"
+        );
+
+
+    let oldSchedule = [];
+
+
+    /* OPEN EDIT MODE */
+
+    changeButton.addEventListener(
+        "click",
+        function() {
+
+            editControls.classList.add(
+                "show"
+            );
+
+            changeButton.style.display =
+                "none";
+
+
+            oldSchedule = [];
+
+
+            const rows =
+                scheduleTable.querySelectorAll(
+                    "tbody tr"
+                );
+
+
+            rows.forEach(function(row) {
+
+                const cells =
+                    row.querySelectorAll(
+                        "td"
+                    );
+
+
+                const rowData = [];
+
+
+                cells.forEach(function(cell) {
+
+                    rowData.push(
+                        cell.innerText
+                    );
+
+
+                    if (
+                        !cell.classList.contains(
+                            "lunch"
+                        )
+                    ) {
+
+                        cell.contentEditable =
+                            "true";
+
+                        cell.classList.add(
+                            "editable"
+                        );
+
+                    }
+
+                });
+
+
+                oldSchedule.push(rowData);
+
+            });
+
+        }
+    );
+
+
+    /* SAVE */
+
+    saveButton.addEventListener(
+        "click",
+        function() {
+
+            const cells =
+                scheduleTable.querySelectorAll(
+                    "tbody td"
+                );
+
+
+            cells.forEach(function(cell) {
+
+                cell.contentEditable =
+                    "false";
+
+                cell.classList.remove(
+                    "editable"
+                );
+
+            });
+
+
+            editControls.classList.remove(
+                "show"
+            );
+
+
+            changeButton.style.display =
+                "inline-block";
+
+        }
+    );
+
+
+    /* CANCEL */
+
+    cancelButton.addEventListener(
+        "click",
+        function() {
+
+            const rows =
+                scheduleTable.querySelectorAll(
+                    "tbody tr"
+                );
+
+
+            rows.forEach(function(row, rowIndex) {
+
+                const cells =
+                    row.querySelectorAll(
+                        "td"
+                    );
+
+
+                cells.forEach(function(cell, cellIndex) {
+
+                    if (
+                        oldSchedule[rowIndex] &&
+                        oldSchedule[rowIndex][cellIndex] !== undefined
+                    ) {
+
+                        cell.innerText =
+                            oldSchedule[rowIndex][cellIndex];
+
+                    }
+
+
+                    cell.contentEditable =
+                        "false";
+
+                    cell.classList.remove(
+                        "editable"
+                    );
+
+                });
+
+            });
+
+
+            editControls.classList.remove(
+                "show"
+            );
+
+
+            changeButton.style.display =
+                "inline-block";
+
+        }
+    );
+
+</script>
+
+</body>
+</html>

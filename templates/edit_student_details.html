@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Student Details | Class+</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(
+                135deg,
+                #eef5ff,
+                #dce9ff
+            );
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 420px;
+            max-width: 92%;
+
+            background: white;
+
+            padding: 32px;
+
+            border-radius: 18px;
+
+            box-shadow:
+                0 10px 30px
+                rgba(0, 0, 0, 0.12);
+        }
+
+        .logo {
+            text-align: center;
+
+            font-size: 28px;
+            font-weight: bold;
+
+            color: #1677ff;
+
+            margin-bottom: 8px;
+        }
+
+        .title {
+            text-align: center;
+
+            font-size: 22px;
+
+            color: #172b4d;
+
+            margin-bottom: 25px;
+        }
+
+        .error {
+            background: #ffe8e8;
+            color: #d62828;
+
+            padding: 12px;
+
+            border-radius: 8px;
+
+            font-size: 14px;
+
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+
+            margin-bottom: 7px;
+
+            color: #334155;
+
+            font-size: 14px;
+
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+
+            padding: 12px;
+
+            border: 1px solid #cbd5e1;
+
+            border-radius: 8px;
+
+            font-size: 15px;
+
+            outline: none;
+
+            margin-bottom: 18px;
+        }
+
+        input:focus {
+            border-color: #1677ff;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(22, 119, 255, 0.10);
+        }
+
+        button {
+            width: 100%;
+
+            padding: 12px;
+
+            border: none;
+
+            border-radius: 9px;
+
+            background: #1677ff;
+
+            color: white;
+
+            font-size: 15px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0b5ed7;
+        }
+
+        .row {
+            display: flex;
+            gap: 12px;
+        }
+
+        .row > div {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .back {
+            display: block;
+
+            text-align: center;
+
+            margin-top: 18px;
+
+            color: #1677ff;
+
+            text-decoration: none;
+
+            font-size: 14px;
+        }
+
+        .back:hover {
+            text-decoration: underline;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <div class="container">
+
+        <div class="logo">
+            Class+
+        </div>
+
+        <div class="title">
+            Edit Student Details
+        </div>
+
+
+        {% if error %}
+
+            <div class="error">
+                {{ error }}
+            </div>
+
+        {% endif %}
+
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+
+            <label>
+                Full Name
+            </label>
+
+            <input
+                type="text"
+                name="full_name"
+                value="{{ request.user.get_full_name }}"
+                placeholder="Enter your full name"
+                required
+            >
+
+
+            <label>
+                Email
+            </label>
+
+            <input
+                type="email"
+                name="email"
+                value="{{ request.user.email }}"
+                placeholder="Enter your email"
+                required
+            >
+
+
+            <label>
+                Roll No.
+            </label>
+
+            <input
+                type="text"
+                name="student_id"
+                value="{{ request.user.student.student_id }}"
+                placeholder="Enter your roll number"
+                required
+            >
+
+
+            <div class="row">
+
+                <div>
+
+                    <label>
+                        Class
+                    </label>
+
+                    <input
+                        type="text"
+                        name="student_class"
+                        value="{{ request.user.student.student_class }}"
+                        placeholder="e.g. SE or 10"
+                        list="class-list"
+                        maxlength="50"
+                        required
+                    >
+
+                </div>
+
+                <div>
+
+                    <label>
+                        Section
+                    </label>
+
+                    <input
+                        type="text"
+                        name="section"
+                        value="{{ request.user.student.section }}"
+                        placeholder="e.g. A"
+                        list="section-list"
+                        maxlength="20"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+            <datalist id="class-list">
+                {% for c in class_options %}
+                    <option value="{{ c }}">
+                {% endfor %}
+            </datalist>
+
+            <datalist id="section-list">
+                {% for sec in section_options %}
+                    <option value="{{ sec }}">
+                {% endfor %}
+            </datalist>
+
+
+            <button type="submit">
+                Save Changes
+            </button>
+
+        </form>
+
+
+        <a
+            href="{% url 'student_dashboard' %}"
+            class="back"
+        >
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+</body>
+
+</html>

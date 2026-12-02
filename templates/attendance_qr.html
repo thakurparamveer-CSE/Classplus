@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Live Attendance - Class+</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            color: #1f2937;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            height: 70px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 7%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .nav-title {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        /* MAIN */
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 45px auto;
+        }
+
+        .back {
+            text-decoration: none;
+            color: #2563eb;
+            font-weight: bold;
+        }
+
+        .heading {
+            margin-top: 25px;
+            margin-bottom: 25px;
+        }
+
+        .heading h1 {
+            font-size: 32px;
+            color: #1e3a8a;
+            margin-bottom: 8px;
+        }
+
+        .heading p {
+            color: #6b7280;
+        }
+
+        /* SESSION INFO */
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .info-card {
+            background: white;
+            padding: 20px;
+            border-radius: 14px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.06);
+        }
+
+        .info-card span {
+            font-size: 13px;
+            color: #6b7280;
+        }
+
+        .info-card h3 {
+            margin-top: 7px;
+            color: #1f2937;
+        }
+
+        /* QR AREA */
+
+        .qr-section {
+            background: white;
+            border-radius: 18px;
+            padding: 35px;
+            text-align: center;
+            box-shadow: 0 6px 25px rgba(0,0,0,0.08);
+        }
+
+        .status {
+            display: inline-block;
+            background: #dcfce7;
+            color: #15803d;
+            padding: 7px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 18px;
+        }
+
+        .qr-section h2 {
+            color: #1e3a8a;
+            margin-bottom: 8px;
+        }
+
+        .instruction {
+            color: #6b7280;
+            margin-bottom: 25px;
+        }
+
+        .qr-box {
+            display: inline-block;
+            padding: 18px;
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .qr-box img {
+            width: 300px;
+            height: 300px;
+            display: block;
+        }
+
+        .scan-text {
+            margin-top: 22px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #374151;
+        }
+
+        .session-code {
+            margin-top: 12px;
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        /* BUTTONS */
+
+        .actions {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .btn {
+            text-decoration: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .back-btn {
+            background: #e5e7eb;
+            color: #374151;
+        }
+
+        .end-btn {
+            background: #dc2626;
+            color: white;
+        }
+
+        .back-btn:hover {
+            background: #d1d5db;
+        }
+
+        .end-btn:hover {
+            background: #b91c1c;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 700px) {
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .heading h1 {
+                font-size: 26px;
+            }
+
+            .qr-box img {
+                width: 240px;
+                height: 240px;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                text-align: center;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <div class="navbar">
+
+        <div class="logo">
+            Class+
+        </div>
+
+        <div class="nav-title">
+            Teacher Attendance
+        </div>
+
+    </div>
+
+
+    <!-- MAIN -->
+
+    <div class="container">
+
+        <a
+            href="{% url 'teacher_dashboard' %}"
+            class="back"
+        >
+            ← Back to Teacher Dashboard
+        </a>
+
+
+        <div class="heading">
+
+            <h1>
+                Live Attendance Session
+            </h1>
+
+            <p>
+                Display this QR code for students to mark their attendance.
+            </p>
+
+        </div>
+
+
+        <!-- SESSION INFORMATION -->
+
+        <div class="info-grid">
+
+            <div class="info-card">
+
+                <span>
+                    Subject
+                </span>
+
+                <h3>
+                    {{ session.subject }}
+                </h3>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <span>
+                    Class
+                </span>
+
+                <h3>
+                    {{ session.student_class|default:"-" }}
+                </h3>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <span>
+                    Section
+                </span>
+
+                <h3>
+                    {{ session.section|default:"-" }}
+                </h3>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <span>
+                    Date
+                </span>
+
+                <h3>
+                    {{ session.date }}
+                </h3>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <span>
+                    Session Status
+                </span>
+
+                <h3>
+                    🟢 Active
+                </h3>
+
+            </div>
+
+        </div>
+
+
+        <!-- QR SECTION -->
+
+        <div class="qr-section">
+
+            <div class="status">
+                ● Attendance Session Active
+            </div>
+
+            <h2>
+                Scan QR Code
+            </h2>
+
+            <p class="instruction">
+                Students can scan this QR code using their phone
+                to mark attendance.
+            </p>
+
+
+            <div class="qr-box">
+
+                <img
+                    src="{% url 'attendance_qr_image' session.id %}"
+                    alt="Attendance QR Code"
+                >
+
+            </div>
+
+
+            <p class="scan-text">
+                📱 Scan this QR code to mark attendance
+            </p>
+
+            <p class="session-code">
+                Session Code: {{ session.session_code }}
+            </p>
+
+
+            <!-- ACTIONS -->
+
+            <div class="actions">
+
+                <a
+                    href="{% url 'teacher_dashboard' %}"
+                    class="btn back-btn"
+                >
+                    ← Dashboard
+                </a>
+
+                <a
+                    href="{% url 'attendance_register_session' session.id %}"
+                    class="btn back-btn"
+                >
+                    📋 Attendance Register
+                </a>
+
+                <a
+                    href="{% url 'teacher_dashboard' %}"
+                    class="btn end-btn"
+                >
+                    End Session
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

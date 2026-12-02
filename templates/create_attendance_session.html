@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Create Attendance Session - Class+</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f4f7fb;
+            color: #1f2937;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            margin: 70px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+
+            box-shadow:
+                0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .back {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        h1 {
+            color: #1e3a8a;
+            margin-top: 25px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #6b7280;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .row {
+            display: flex;
+            gap: 14px;
+        }
+
+        .row > div {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #b91c1c;
+            padding: 12px 14px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .hint {
+            color: #6b7280;
+            font-size: 13px;
+            margin: -10px 0 22px;
+            line-height: 1.5;
+        }
+
+        .link-row {
+            text-align: center;
+            margin-top: 18px;
+        }
+
+        .link-row a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+    <div class="card">
+
+        <a
+            class="back"
+            href="{% url 'teacher_dashboard' %}"
+        >
+            ← Back to Teacher Dashboard
+        </a>
+
+
+        <h1>
+            Create Attendance Session
+        </h1>
+
+
+        <p class="subtitle">
+            Create a new lecture session for a class and section.
+        </p>
+
+
+        {% if error %}
+
+            <div class="error">
+                {{ error }}
+            </div>
+
+        {% endif %}
+
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+
+            <div class="row">
+
+                <div>
+
+                    <label for="student_class">
+                        Class
+                    </label>
+
+                    <input
+                        type="text"
+                        id="student_class"
+                        name="student_class"
+                        value="{{ form.student_class }}"
+                        placeholder="e.g. SE or 10"
+                        list="class-list"
+                        maxlength="50"
+                        required
+                    >
+
+                </div>
+
+                <div>
+
+                    <label for="section">
+                        Section
+                    </label>
+
+                    <input
+                        type="text"
+                        id="section"
+                        name="section"
+                        value="{{ form.section }}"
+                        placeholder="e.g. A"
+                        list="section-list"
+                        maxlength="20"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+            <datalist id="class-list">
+                {% for c in class_options %}
+                    <option value="{{ c }}">
+                {% endfor %}
+            </datalist>
+
+            <datalist id="section-list">
+                {% for sec in section_options %}
+                    <option value="{{ sec }}">
+                {% endfor %}
+            </datalist>
+
+
+            <label for="subject">
+                Subject
+            </label>
+
+
+            <input
+                type="text"
+                id="subject"
+                name="subject"
+                value="{{ form.subject }}"
+                placeholder="Enter subject name"
+                required
+            >
+
+            <p class="hint">
+                Use the same Class and Section that students entered in
+                their profile. Create a Revision Quiz for this subject
+                first (one Revision Quiz is used for each lecture).
+            </p>
+
+
+            <button type="submit">
+                Create Attendance Session
+            </button>
+
+        </form>
+
+        <div class="link-row">
+            <a href="{% url 'attendance_register' %}">
+                📋 Open Attendance Register
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+
+</body>
+
+</html>

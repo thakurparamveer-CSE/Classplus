@@ -1,0 +1,64 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scan QR | Class+</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background: #f5f9ff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            width: 100%;
+            max-width: 500px;
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+        }
+        h1 {
+            color: #1677ff;
+            margin-bottom: 12px;
+        }
+        p {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        #qr-reader {
+            width: 100%;
+            margin: 0 auto;
+        }
+        #scan-status {
+            margin-top: 18px;
+            color: #1677ff;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Class+ QR Scanner</h1>
+        <p>Allow camera access and scan your teacher's classroom QR code.</p>
+        <div id="qr-reader"></div>
+        <div id="scan-status">Preparing scanner...</div>
+    </div>
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    <script src="{% static 'js/qr-scanner.js' %}"></script>
+</body>
+</html>

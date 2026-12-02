@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Teacher Engagement | Class+</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fc;
+            color: #172b4d;
+        }
+
+        .navbar {
+            min-height: 70px;
+            background: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 12px 7%;
+
+            box-shadow:
+                0 2px 12px
+                rgba(0, 0, 0, 0.08);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #1769ff;
+        }
+
+        .back-btn {
+            color: #1769ff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .container {
+            width: 86%;
+            max-width: 1200px;
+            margin: 40px auto;
+        }
+
+        .header {
+            background: linear-gradient(
+                135deg,
+                #1677ff,
+                #0b5ed7
+            );
+
+            color: white;
+
+            padding: 30px;
+
+            border-radius: 18px;
+
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 20px;
+
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+
+            padding: 25px;
+
+            border-radius: 16px;
+
+            box-shadow:
+                0 8px 25px
+                rgba(0, 0, 0, 0.06);
+        }
+
+        .stat-card h3 {
+            color: #64748b;
+
+            font-size: 14px;
+
+            margin-bottom: 10px;
+        }
+
+        .number {
+            color: #1769ff;
+
+            font-size: 30px;
+
+            font-weight: bold;
+        }
+
+        .section-title {
+            font-size: 22px;
+            margin-bottom: 18px;
+        }
+
+        .activity-card {
+            background: white;
+
+            padding: 22px;
+
+            border-radius: 15px;
+
+            margin-bottom: 15px;
+
+            box-shadow:
+                0 8px 25px
+                rgba(0, 0, 0, 0.06);
+        }
+
+        .activity-card h3 {
+            margin-bottom: 8px;
+        }
+
+        .activity-card p {
+            color: #64748b;
+
+            font-size: 14px;
+
+            margin-bottom: 6px;
+        }
+
+        .empty {
+            background: white;
+
+            padding: 25px;
+
+            border-radius: 15px;
+
+            color: #64748b;
+        }
+
+        @media (max-width: 800px) {
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                width: 90%;
+            }
+
+            .navbar {
+                padding: 12px 5%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+    <nav class="navbar">
+
+        <div class="logo">
+            Class+
+        </div>
+
+        <a
+            href="{% url 'teacher_dashboard' %}"
+            class="back-btn"
+        >
+            ← Dashboard
+        </a>
+
+    </nav>
+
+
+    <main class="container">
+
+
+        <div class="header">
+
+            <h1>
+                Student Engagement
+            </h1>
+
+            <p>
+                Monitor quiz participation and student learning activity.
+            </p>
+
+        </div>
+
+
+        <div class="stats">
+
+
+            <div class="stat-card">
+
+                <h3>
+                    Total Quizzes
+                </h3>
+
+                <div class="number">
+                    {{ total_quizzes }}
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <h3>
+                    Quiz Attempts
+                </h3>
+
+                <div class="number">
+                    {{ total_attempts }}
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <h3>
+                    Active Students
+                </h3>
+
+                <div class="number">
+                    {{ total_students }}
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <h2 class="section-title">
+            Recent Quiz Activity
+        </h2>
+
+
+        {% if attempts %}
+
+            {% for attempt in attempts %}
+
+                <div class="activity-card">
+
+                    <h3>
+                        {{ attempt.quiz.title }}
+                    </h3>
+
+                    <p>
+                        Student:
+                        {{ attempt.student.user.get_full_name|default:attempt.student.user.username }}
+                    </p>
+
+                    <p>
+                        Roll No.:
+                        {{ attempt.student.student_id }}
+                    </p>
+
+                    <p>
+                        Score:
+                        {{ attempt.score }}/{{ attempt.total_questions }}
+                    </p>
+
+                    <p>
+                        Submitted:
+                        {{ attempt.submitted_at }}
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty">
+                No student quiz activity available yet.
+            </div>
+
+        {% endif %}
+
+
+    </main>
+
+</body>
+
+</html>

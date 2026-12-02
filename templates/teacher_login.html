@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Teacher Login | Class+</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+
+            background: linear-gradient(
+                135deg,
+                #eef5ff,
+                #ffffff
+            );
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            width: 400px;
+
+            background: white;
+
+            padding: 40px;
+
+            border-radius: 18px;
+
+            box-shadow:
+                0 10px 35px
+                rgba(22, 119, 255, 0.15);
+        }
+
+        .logo {
+            text-align: center;
+
+            font-size: 30px;
+
+            font-weight: bold;
+
+            color: #1769ff;
+
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+
+            color: #666;
+
+            margin-bottom: 28px;
+        }
+
+        h1 {
+            text-align: center;
+
+            color: #222;
+
+            font-size: 24px;
+
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+
+            margin-bottom: 7px;
+
+            color: #333;
+
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+
+            padding: 13px;
+
+            border: 1px solid #d5dce5;
+
+            border-radius: 9px;
+
+            font-size: 14px;
+
+            margin-bottom: 17px;
+
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #1769ff;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(23, 105, 255, 0.08);
+        }
+
+        .forgot {
+            text-align: right;
+
+            margin-top: -8px;
+
+            margin-bottom: 18px;
+        }
+
+        .forgot a {
+            color: #1769ff;
+
+            text-decoration: none;
+
+            font-size: 14px;
+
+            font-weight: 600;
+        }
+
+        .forgot a:hover {
+            text-decoration: underline;
+        }
+
+        button {
+            width: 100%;
+
+            padding: 13px;
+
+            background: #1769ff;
+
+            color: white;
+
+            border: none;
+
+            border-radius: 9px;
+
+            font-size: 15px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0d55d9;
+        }
+
+        .error {
+            background: #fee2e2;
+
+            color: #b91c1c;
+
+            padding: 10px;
+
+            border-radius: 8px;
+
+            margin-bottom: 18px;
+
+            text-align: center;
+
+            font-size: 14px;
+        }
+
+        .register {
+            text-align: center;
+
+            margin-top: 22px;
+
+            color: #666;
+
+            font-size: 14px;
+        }
+
+        .register a {
+            color: #1769ff;
+
+            text-decoration: none;
+
+            font-weight: bold;
+        }
+
+        .back {
+            text-align: center;
+
+            margin-top: 18px;
+        }
+
+        .back a {
+            color: #666;
+
+            text-decoration: none;
+
+            font-size: 14px;
+        }
+
+        .back a:hover {
+            color: #1769ff;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+
+    <div class="logo">
+        Class+
+    </div>
+
+
+    <p class="subtitle">
+        Classroom Learning And Student Support System
+    </p>
+
+
+    <h1>
+        Teacher Login
+    </h1>
+
+
+    {% if error %}
+
+        <div class="error">
+            {{ error }}
+        </div>
+
+    {% endif %}
+
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+
+        <label>
+            Username
+        </label>
+
+        <input
+            type="text"
+            name="username"
+            placeholder="Enter your username"
+            required
+        >
+
+
+        <label>
+            Password
+        </label>
+
+        <input
+            type="password"
+            name="password"
+            placeholder="Enter your password"
+            required
+        >
+
+
+        <div class="forgot">
+
+            <a href="{% url 'teacher_forgot_password' %}">
+                Forgot Password?
+            </a>
+
+        </div>
+
+
+        <button type="submit">
+            Login
+        </button>
+
+    </form>
+
+
+    <div class="register">
+
+        Don't have an account?
+
+        <a href="{% url 'teacher_register' %}">
+            Register
+        </a>
+
+    </div>
+
+
+    <div class="back">
+
+        <a href="{% url 'home' %}">
+            ← Back to Home
+        </a>
+
+    </div>
+
+
+</div>
+
+</body>
+
+</html>
